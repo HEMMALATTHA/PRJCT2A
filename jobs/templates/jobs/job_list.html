@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Job Listings{% endblock %}
+{% block content %}
+    <h1>Job Listings</h1>
+
+    <div class="search-form">
+        <form method="get" action="{% url 'job_list' %}">
+            <input type="text" name="q" placeholder="Search by title or location..." value="{{ request.GET.q }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="job-list">
+        {% for job in page_obj %}
+            <div class="job-card">
+                <h3><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a></h3>
+                <p><strong>Company:</strong> {{ job.company }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Salary:</strong> ${{ job.salary }}</p>
+            </div>
+        {% empty %}
+            <p>No jobs found.</p>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+{% endblock %}

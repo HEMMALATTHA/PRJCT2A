@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+    <h1>{{ object.title }}</h1>
+    <p><strong>Company:</strong> {{ object.company }}</p>
+    <p><strong>Location:</strong> {{ object.location }}</p>
+    <p><strong>Salary:</strong> ${{ object.salary }}</p>
+    <hr>
+    <h3>Job Description</h3>
+    <p>{{ object.description|linebreaksbr }}</p>
+
+    {% if user.is_authenticated and user.profile.role == 'applicant' %}
+        <a href="{% url 'job_apply' object.pk %}">Apply for this Job</a>
+    {% elif user.is_authenticated and user.profile.role == 'employer' %}
+        {% if user == object.employer %}
+            <a href="{% url 'job_update' object.pk %}">Edit Job</a>
+            <a href="{% url 'job_delete' object.pk %}">Delete Job</a>
+        {% endif %}
+    {% endif %}
+{% endblock %}

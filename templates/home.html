@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <h1>Welcome to the Job Portal</h1>
+    <p>Find your next career opportunity or post a job to find your next great hire!</p>
+    <p><a href="{% url 'job_list' %}">Browse all available jobs</a></p>
+{% endblock %}

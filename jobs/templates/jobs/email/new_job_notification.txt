@@ -1,0 +1,8 @@
+A new job has been posted on the Job Portal!
+
+Job Title: {{ job.title }}
+Company: {{ job.company }}
+Location: {{ job.location }}
+
+View the job details here:
+http://127.0.0.1:8000{% url 'job_detail' job.pk %}

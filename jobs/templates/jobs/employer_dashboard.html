@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}My Posted Jobs{% endblock %}
+{% block content %}
+    <h1>My Posted Jobs</h1>
+    {% if posted_jobs %}
+        <ul>
+            {% for job in posted_jobs %}
+                <li>
+                    <a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a>
+                    - <a href="{% url 'job_update' job.pk %}">Edit</a>
+                    - <a href="{% url 'job_delete' job.pk %}">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have not posted any jobs yet.</p>
+        <a href="{% url 'job_create' %}">Post a new job</a>
+    {% endif %}
+{% endblock %}

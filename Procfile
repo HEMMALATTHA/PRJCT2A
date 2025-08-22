@@ -1,0 +1,1 @@
+web: gunicorn jobportal_project.wsgi application
